@@ -1,0 +1,93 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-4g7h-8i9j-k0l1m2n3o4p5",
+		"name": "Basic File Upload API",
+		"description": "Collection for testing the Basic File Upload API featuring local storage and image optimization.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/health",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"health"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Image",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": [],
+							"description": "Select an image file (PNG, JPG, WebP) up to 5MB"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/upload",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"upload"
+					]
+				},
+				"description": "Uploads an image, resizes it to 1200px width, compresses it, and saves it to the local ./uploads directory."
+			},
+			"response": []
+		},
+		{
+			"name": "View Uploaded Image",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/uploads/:filename",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"uploads",
+						":filename"
+					],
+					"variable": [
+						{
+							"key": "filename",
+							"value": "example.jpg",
+							"description": "The filename returned by the upload endpoint"
+						}
+					]
+				},
+				"description": "Directly view/download the uploaded image from the local storage."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
